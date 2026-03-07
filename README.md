@@ -2,7 +2,7 @@
 
 A VS Code extension for parsing and analyzing email headers from `.eml` files — or any text file containing pasted email headers.
 
-![Demo](demo.gif)
+![Demo](https://raw.githubusercontent.com/thefirstcircle/email-header-parser/main/demo.gif)
 
 ## Features
 
@@ -42,7 +42,7 @@ The verdict at the top summarizes DMARC disposition in plain English, e.g.:
 
 ## Notes
 
-- All analysis is performed **locally** — no data leaves your machine
+- All analysis is performed locally — no data leaves your machine
 - The extension uses relaxed organizational domain matching (e.g. `mail.example.com` aligns with `example.com`)
 - DNS lookups query only the sending domain's publicly published records — no email content is transmitted
 - Public Suffix List (PSL) is not used, so unusual ccTLD second-levels (e.g. `co.uk`) may produce incorrect alignment results
