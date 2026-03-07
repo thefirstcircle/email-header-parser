@@ -1,0 +1,55 @@
+{
+  "name": "email-header-parser",
+  "displayName": "Email Header Parser",
+  "description": "Decode email headers with SPF/DKIM/DMARC/ARC authentication analysis, hop-by-hop routing, and live DNS lookups — all processed locally.",
+  "version": "0.1.0",
+  "publisher": "factorynull",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/thefirstcircle/email-header-parser"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onLanguage:eml",
+    "onLanguage:plaintext",
+    "workspaceContains:**/*.eml"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "emailHeaderParser.showPanel",
+        "title": "Email: Parse Headers"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eml",
+        "extensions": [".eml"],
+        "aliases": ["Email", "eml"]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "eml",
+        "scopeName": "text.eml",
+        "path": "./syntaxes/eml.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.24.0"
+  }
+}
